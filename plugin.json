@@ -1,7 +1,7 @@
 {
   "version": 2,
   "id": "studio.external-asset-library",
-  "workbench": "AssetLibrary.ui",
+  "workbench": "Sources/AssetLibrary.ui",
   "actions": [
     {
       "id": "search",
