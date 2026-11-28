@@ -1,6 +1,10 @@
 # External Asset Library
 
-This Ada Studio plugin adds a project-local gallery for saved Fab and Unity Asset Store listings. It needs a version of desktop Studio with the native External Asset Library host. Fab files come from the Fab website or launcher. Unity Asset Store files come through Unity. The gallery accepts self-contained GLB models and optional PNG or JPEG covers.
+This Ada Studio plugin adds a project-local gallery for saved Fab and Unity Asset Store listings. It requires desktop Ada Studio with Studio Tools API 3. `AssetLibrary.ui` declares the workbench view. The AdaScript files implement storefront URL rules, filters, attachment decisions, and Ada AI search and details. Studio supplies project storage, file pickers, and model previews.
+
+Fab files come from the Fab website or launcher. Unity Asset Store files come through Unity. The gallery accepts self-contained GLB models and optional PNG or JPEG covers.
+
+The [ExternalAssetsPlugin repository](https://github.com/AdaEngine/ExternalAssetsPlugin) is the plugin source. AdaEngine carries a copy for offline Studio integration tests.
 
 Build the Ada Asset Store upload ZIP with Python 3.
 
@@ -10,4 +14,4 @@ python package.py dist/ExternalAssetLibrary.zip
 
 In an open Ada Studio project, go to **Project Settings → Studio Tools**, choose **Install Plugin ZIP**, and review and enable the package. Open the gallery from the Studio Tools sidebar. Ada AI access is a separate project setting.
 
-The ZIP contains the release manifest and Studio Tools declaration. [External Asset Library](https://github.com/AdaEngine/Ada/blob/c18f63187d851a3a62921e33ad0e378e52c0e4c0/Documentation/Designs/external-asset-library.md) and [Intents and tools for Studio plugins](https://github.com/AdaEngine/Ada/blob/c18f63187d851a3a62921e33ad0e378e52c0e4c0/Documentation/Designs/studio-plugin-ai-capabilities.md) describe the host contracts.
+Run the build command from the plugin directory. The ZIP packages the manifest, UI declaration, and both AdaScript sources. Install a newer package the same way and review access again. The project library is preserved when updating or uninstalling the plugin.

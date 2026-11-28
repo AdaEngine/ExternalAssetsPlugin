@@ -1,7 +1,7 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "studio.external-asset-library",
-  "view": "externalAssets",
+  "workbench": "AssetLibrary.ui",
   "actions": [
     {
       "id": "search",
@@ -11,7 +11,7 @@
         "en": "Search saved Fab and Unity listings by title and optionally filter by store. Returns asset references and local file availability.",
         "ru": "Ищет сохранённые карточки Fab и Unity по названию и магазину. Возвращает ссылки на ассеты и наличие локальных файлов."
       },
-      "binding": "native_search",
+      "binding": "search",
       "effect": "read"
     },
     {
@@ -22,7 +22,7 @@
         "en": "Read the title, store and local file status for an asset reference returned by search in this turn.",
         "ru": "Возвращает название, магазин и наличие локального файла для ассета из результатов поиска в текущем запросе."
       },
-      "binding": "native_details",
+      "binding": "details",
       "effect": "read",
       "assetReferenceInput": "asset",
       "input": {
