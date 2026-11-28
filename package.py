@@ -15,7 +15,8 @@ def main():
         for name in ("plugin.json", "Sources/ExternalAssetLibrary.ada", "Sources/LibraryController.ada", "Sources/AssetLibrary.ui"):
             entry = zipfile.ZipInfo(name)
             entry.external_attr = 0o100644 << 16
-            archive.writestr(entry, (directory / name).read_bytes())
+            source = (directory / name).read_text(encoding="utf-8")
+            archive.writestr(entry, source.encode("utf-8"))
 
 
 if __name__ == "__main__":

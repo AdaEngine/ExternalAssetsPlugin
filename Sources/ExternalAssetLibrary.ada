@@ -3,7 +3,7 @@ import { LibraryController } from "./LibraryController.ada";
 @tool(
     id: "studio.external-asset-library",
     name: "External Asset Library",
-    version: "2.1.0",
+    version: "3.0.0",
     api: 3,
     platforms: ["macos", "windows", "ipados"],
     permissions: ["editor.plugins.library"]

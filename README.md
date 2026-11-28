@@ -1,10 +1,8 @@
 # External Asset Library
 
-This Ada Studio plugin adds a project-local gallery for saved Fab and Unity Asset Store listings. The same ZIP targets Windows, macOS, and iPadOS. Use a Studio build with API 3 and support for installing plugin sources under `Sources/`. `Sources/AssetLibrary.ui` declares the workbench view. The AdaScript files under `Sources/` implement storefront URL rules, filters, attachment decisions, and Ada AI search and details. Studio supplies project storage, file pickers, and model previews.
+This Ada Studio plugin adds a project-local gallery for saved Fab and Unity Asset Store listings. The same ZIP targets Windows, macOS, and iPadOS. Use a Studio build with API 3 and workbench document version 2. Earlier Studio releases require an update. `Sources/AssetLibrary.ui` contains the full responsive workbench layout and its localized labels. The AdaScript files under `Sources/` implement storefront URL rules, filters, attachment decisions, and Ada AI search and details. Studio supplies project storage, file pickers, and model previews.
 
 Fab files come from the Fab website or launcher. Unity Asset Store files come through Unity. The gallery accepts self-contained GLB models and optional PNG or JPEG covers.
-
-The [ExternalAssetsPlugin repository](https://github.com/AdaEngine/ExternalAssetsPlugin) is the plugin source. AdaEngine carries a copy for offline Studio integration tests.
 
 Build the Ada Asset Store upload ZIP with Python 3.
 
