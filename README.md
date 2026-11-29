@@ -14,6 +14,10 @@ Fab delivers its glTF format as a ZIP with a `.gltf` file, buffers and textures;
 
 The manifest declares the Fab metadata, Epic token, thumbnail, and CDN destinations. Review network consent when installing or updating the package. Signed download URLs are converted to host-owned opaque references and are not returned to AdaScript. Ada AI retains its separate read-only access to saved-library search and details; it cannot invoke network callbacks.
 
+## Epic sign-in client
+
+Sign-in uses the public Epic Games Launcher OAuth client and Launcher user agent declared in `plugin.json`, the same approach as GodotFab. Fab's web endpoints and this client are undocumented provider interfaces. Epic can change or revoke them, and its terms may restrict third-party use, so sign in only with an account you are comfortable using this way. Studio shows the token endpoint, client and receiving origins in the access review before the plugin is enabled. Tokens stay in Keychain or Windows Credential Manager and are sent only to `fab.com`.
+
 ## Build and install
 
 Build the Ada Asset Store upload ZIP with Python 3:
