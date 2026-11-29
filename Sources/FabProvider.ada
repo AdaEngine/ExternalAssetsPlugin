@@ -48,8 +48,9 @@ class FabProvider {
 
     static func searchOperation(query, next, generation) {
         var context = ["step": "search", "generation": generation, "append": next != ""];
-        if (next != "") { return ["kind": "json", "url": next, "context": context]; }
-        return ["kind": "json", "url": FabProvider.host() + "/i/listings/search", "context": context, "query": [
+        if (next != "") { return ["kind": "json", "url": next, "context": context, "group": "search", "supersedes": ["search"]]; }
+        return ["kind": "json", "url": FabProvider.host() + "/i/listings/search", "context": context,
+            "group": "search", "supersedes": ["search", "thumbs"], "query": [
             "asset_formats": "gltf", "listing_types": "3d-model", "q": query, "sort_by": "-relevance"
         ]];
     }
@@ -155,6 +156,7 @@ class FabProvider {
         var step = "";
         if (context != null) { step = context["step"]; }
         var result = ["state": [:]];
+        if (change["status"] == "cancelled" && (kind == "json" || kind == "image")) { return FabProvider.layout(state, result, wide); }
         if (kind == "open") { return FabProvider.layout(state, FabProvider.open(state, change), wide); }
         if (kind == "layout") { return FabProvider.layout(state, result, wide); }
         if (kind == "session" || kind == "signInCode" || kind == "signOut") { result = FabProvider.sessionResult(change); }
@@ -221,7 +223,7 @@ class FabProvider {
                 rows.push(["id": uid, "name": item["title"], "meta": meta,
                     "thumb": thumb, "link": FabProvider.host() + "/listings/" + uid, "selected": false]);
                 var url = FabProvider.thumbnail(item);
-                if (url != "" && images.count < 24) { images.push(["kind": "image", "url": url, "id": thumb]); }
+                if (url != "" && images.count < 24) { images.push(["kind": "image", "url": url, "id": thumb, "group": "thumbs"]); }
             }
         }
         var next = body["next"];
