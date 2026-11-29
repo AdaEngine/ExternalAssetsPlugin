@@ -6,7 +6,10 @@
     {
       "id": "search",
       "kind": "assetSearch",
-      "title": {"en": "Find saved external assets", "ru": "Найти сохранённые ассеты"},
+      "title": {
+        "en": "Find saved external assets",
+        "ru": "Найти сохранённые ассеты"
+      },
       "description": {
         "en": "Search saved Fab and Unity listings by title and optionally filter by store. Returns asset references and local file availability.",
         "ru": "Ищет сохранённые карточки Fab и Unity по названию и магазину. Возвращает ссылки на ассеты и наличие локальных файлов."
@@ -17,7 +20,10 @@
     {
       "id": "details",
       "kind": "tool",
-      "title": {"en": "Read details for a saved asset", "ru": "Посмотреть сведения об ассете"},
+      "title": {
+        "en": "Read details for a saved asset",
+        "ru": "Посмотреть сведения об ассете"
+      },
       "description": {
         "en": "Read the title, store and local file status for an asset reference returned by search in this turn.",
         "ru": "Возвращает название, магазин и наличие локального файла для ассета из результатов поиска в текущем запросе."
@@ -27,21 +33,121 @@
       "assetReferenceInput": "asset",
       "input": {
         "type": "object",
-        "properties": {"asset": {"type": "string", "maxLength": 36}},
-        "required": ["asset"],
+        "properties": {
+          "asset": {
+            "type": "string",
+            "maxLength": 36
+          }
+        },
+        "required": [
+          "asset"
+        ],
         "additionalProperties": false
       },
       "output": {
         "type": "object",
         "properties": {
-          "asset": {"type": "string", "maxLength": 36},
-          "name": {"type": "string", "maxLength": 480},
-          "store": {"type": "string", "enum": ["fab", "unity"]},
-          "localFile": {"type": "boolean"}
+          "asset": {
+            "type": "string",
+            "maxLength": 36
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 480
+          },
+          "store": {
+            "type": "string",
+            "enum": [
+              "fab",
+              "unity"
+            ]
+          },
+          "localFile": {
+            "type": "boolean"
+          }
         },
-        "required": ["asset", "name", "store", "localFile"],
+        "required": [
+          "asset",
+          "name",
+          "store",
+          "localFile"
+        ],
         "additionalProperties": false
       }
     }
-  ]
+  ],
+  "network": {
+    "rules": [
+      {
+        "url": "https://www.fab.com/i/listings/**",
+        "methods": [
+          "GET"
+        ],
+        "operations": [
+          "json"
+        ]
+      },
+      {
+        "url": "https://www.fab.com/p/egl/listings/**",
+        "methods": [
+          "GET"
+        ],
+        "operations": [
+          "json"
+        ]
+      },
+      {
+        "url": "https://media.fab.com/image_previews/**",
+        "methods": [
+          "GET"
+        ],
+        "operations": [
+          "download"
+        ]
+      },
+      {
+        "url": "https://*.fab.com/**",
+        "methods": [
+          "GET"
+        ],
+        "operations": [
+          "download"
+        ]
+      },
+      {
+        "url": "https://*.epicgames.com/**",
+        "methods": [
+          "GET"
+        ],
+        "operations": [
+          "download"
+        ]
+      },
+      {
+        "url": "https://account-public-service-prod03.ol.epicgames.com/account/api/oauth/token",
+        "methods": [
+          "POST"
+        ],
+        "operations": [
+          "json"
+        ]
+      }
+    ],
+    "authentication": {
+      "id": "epic",
+      "title": "Epic Games",
+      "signIn": "https://www.epicgames.com/id/login?redirectUrl=https%3A%2F%2Fwww.epicgames.com%2Fid%2Fapi%2Fredirect%3FclientId%3D34a02cf8f4414e29b15921876da36f9a%26responseType%3Dcode",
+      "token": "https://account-public-service-prod03.ol.epicgames.com/account/api/oauth/token",
+      "clientID": "34a02cf8f4414e29b15921876da36f9a",
+      "clientSecret": "daafbccc737745039dffe53d94fc76cf",
+      "parameters": {
+        "token_type": "eg1"
+      },
+      "codeField": "authorizationCode",
+      "origins": [
+        "https://www.fab.com"
+      ],
+      "userAgent": "UELauncher/17.0.1-37584233+++Portal+Release-Live Windows/10.0.19043.1.0.64bit"
+    }
+  }
 }

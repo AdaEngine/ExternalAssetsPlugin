@@ -1,1366 +1,276 @@
 {
   "version": 2,
-  "title": {
-    "en": "External Asset Library",
-    "ru": "Внешние ассеты"
-  },
-  "stores": [
-    {
-      "id": "fab",
-      "title": "Fab",
-      "homepage": "https://www.fab.com",
-      "folderImport": true
-    },
-    {
-      "id": "unity",
-      "title": "Unity Asset Store",
-      "homepage": "https://assetstore.unity.com"
-    }
-  ],
-  "actions": {
-    "filter": "filter_assets",
-    "identify": "identify_listing",
-    "attachment": "change_attachment"
-  },
+  "title": {"en": "External Asset Library", "ru": "Внешние ассеты"},
+  "stores": [{"id": "fab", "title": "Fab", "homepage": "https://www.fab.com", "folderImport": true}, {"id": "unity", "title": "Unity Asset Store", "homepage": "https://assetstore.unity.com"}],
+  "actions": {"filter": "filter_assets", "identify": "identify_listing", "attachment": "change_attachment", "networkResult": "networkResult", "commands": ["fabCatalog", "fabSaved", "fabSearch", "fabMore", "fabSelect", "fabBack", "fabPrimary", "fabSubmitCode", "fabSignOut", "fabDiscard", "fabOpen"]},
   "legacyDirectory": ".ada-external-assets",
   "wideAt": 700,
   "detailsWidth": 286,
   "strings": {
-    "searchTitle": {
-      "en": "Asset name",
-      "ru": "Название ассета"
-    },
-    "search": {
-      "en": "Search by name…",
-      "ru": "Поиск по названию…"
-    },
-    "store": {
-      "en": "Store",
-      "ru": "Магазин"
-    },
-    "all": {
-      "en": "All stores",
-      "ru": "Все магазины"
-    },
-    "add": {
-      "en": "Add listing",
-      "ru": "Добавить ссылку"
-    },
-    "name": {
-      "en": "Listing name",
-      "ru": "Название карточки"
-    },
-    "link": {
-      "en": "Store listing URL",
-      "ru": "Ссылка на карточку"
-    },
-    "save": {
-      "en": "Save listing",
-      "ru": "Сохранить карточку"
-    },
-    "cancel": {
-      "en": "Cancel",
-      "ru": "Отмена"
-    },
-    "empty": {
-      "en": "Save a store listing to start your asset library.",
-      "ru": "Сохраните ссылку на ассет, чтобы начать библиотеку."
-    },
-    "noMatch": {
-      "en": "No matching assets",
-      "ru": "Ассеты не найдены"
-    },
-    "clearSearch": {
-      "en": "Clear asset search",
-      "ru": "Очистить поиск"
-    },
-    "back": {
-      "en": "Back to assets",
-      "ru": "К списку ассетов"
-    },
-    "previous": {
-      "en": "Previous page",
-      "ru": "Предыдущая страница"
-    },
-    "next": {
-      "en": "Next page",
-      "ru": "Следующая страница"
-    },
-    "open": {
-      "en": "Open in store",
-      "ru": "Открыть в магазине"
-    },
-    "chooseModel": {
-      "en": "Add local model",
-      "ru": "Добавить локальную модель"
-    },
-    "chooseModelTouch": {
-      "en": "Add GLB from Files",
-      "ru": "Добавить GLB из «Файлов»"
-    },
-    "replace": {
-      "en": "Replace model",
-      "ru": "Заменить модель"
-    },
-    "replaceTouch": {
-      "en": "Replace GLB from Files",
-      "ru": "Заменить GLB из «Файлов»"
-    },
-    "import": {
-      "en": "Import into project",
-      "ru": "Импортировать в проект"
-    },
-    "files": {
-      "en": "Local files",
-      "ru": "Локальные файлы"
-    },
-    "cover": {
-      "en": "Add cover image",
-      "ru": "Добавить обложку"
-    },
-    "folder": {
-      "en": "Select Fab export folder",
-      "ru": "Выбрать папку экспорта Fab"
-    },
-    "remove": {
-      "en": "Remove local copy",
-      "ru": "Удалить локальную копию"
-    },
-    "removePrompt": {
-      "en": "Remove this local model copy?",
-      "ru": "Удалить локальную копию модели?"
-    },
-    "noFile": {
-      "en": "No file",
-      "ru": "Нет файла"
-    },
-    "openError": {
-      "en": "Could not open the store.",
-      "ru": "Не удалось открыть магазин."
-    },
-    "imported": {
-      "en": "Asset imported into the project.",
-      "ru": "Ассет импортирован в проект."
-    },
-    "invalidLink": {
-      "en": "Enter a Fab or Unity Asset Store listing link.",
-      "ru": "Введите ссылку на карточку Fab или Unity Asset Store."
-    }
+    "searchTitle": {"en": "Asset name", "ru": "Название ассета"},
+    "search": {"en": "Search by name…", "ru": "Поиск по названию…"},
+    "store": {"en": "Store", "ru": "Магазин"},
+    "all": {"en": "All stores", "ru": "Все магазины"},
+    "add": {"en": "Add listing", "ru": "Добавить ссылку"},
+    "name": {"en": "Listing name", "ru": "Название карточки"},
+    "link": {"en": "Store listing URL", "ru": "Ссылка на карточку"},
+    "save": {"en": "Save listing", "ru": "Сохранить карточку"},
+    "cancel": {"en": "Cancel", "ru": "Отмена"},
+    "empty": {"en": "Save a store listing to start your asset library.", "ru": "Сохраните ссылку на ассет, чтобы начать библиотеку."},
+    "noMatch": {"en": "No matching assets", "ru": "Ассеты не найдены"},
+    "clearSearch": {"en": "Clear asset search", "ru": "Очистить поиск"},
+    "back": {"en": "Back to assets", "ru": "К списку ассетов"},
+    "previous": {"en": "Previous page", "ru": "Предыдущая страница"},
+    "next": {"en": "Next page", "ru": "Следующая страница"},
+    "open": {"en": "Open in store", "ru": "Открыть в магазине"},
+    "chooseModel": {"en": "Add local model", "ru": "Добавить локальную модель"},
+    "chooseModelTouch": {"en": "Add GLB from Files", "ru": "Добавить GLB из «Файлов»"},
+    "replace": {"en": "Replace model", "ru": "Заменить модель"},
+    "replaceTouch": {"en": "Replace GLB from Files", "ru": "Заменить GLB из «Файлов»"},
+    "import": {"en": "Import into project", "ru": "Импортировать в проект"},
+    "files": {"en": "Local files", "ru": "Локальные файлы"},
+    "cover": {"en": "Add cover image", "ru": "Добавить обложку"},
+    "folder": {"en": "Select Fab export folder", "ru": "Выбрать папку экспорта Fab"},
+    "remove": {"en": "Remove local copy", "ru": "Удалить локальную копию"},
+    "removePrompt": {"en": "Remove this local model copy?", "ru": "Удалить локальную копию модели?"},
+    "noFile": {"en": "No file", "ru": "Нет файла"},
+    "openError": {"en": "Could not open the store.", "ru": "Не удалось открыть магазин."},
+    "imported": {"en": "Asset imported into the project.", "ru": "Ассет импортирован в проект."},
+    "invalidLink": {"en": "Enter a Fab or Unity Asset Store listing link.", "ru": "Введите ссылку на карточку Fab или Unity Asset Store."},
+    "catalog": {"en": "Fab catalog", "ru": "Каталог Fab"},
+    "saved": {"en": "Saved", "ru": "Сохранённые"},
+    "searchFab": {"en": "Search Fab", "ru": "Поиск в Fab"},
+    "searchFabPrompt": {"en": "Model name", "ru": "Название модели"},
+    "format": {"en": "Format", "ru": "Формат"},
+    "searchAction": {"en": "Search", "ru": "Найти"},
+    "searching": {"en": "Searching Fab…", "ru": "Идёт поиск в Fab…"},
+    "fabEmpty": {"en": "No Fab models with glTF match this search.", "ru": "В Fab нет моделей glTF по этому запросу."},
+    "loadMore": {"en": "Show more results", "ru": "Показать ещё"},
+    "backResults": {"en": "Back to results", "ru": "Назад к результатам"},
+    "authCode": {"en": "Epic authorization code", "ru": "Код авторизации Epic"},
+    "authCodePrompt": {"en": "Paste authorizationCode", "ru": "Вставьте authorizationCode"},
+    "completeSignIn": {"en": "Complete sign-in", "ru": "Завершить вход"},
+    "discard": {"en": "Discard partial download", "ru": "Удалить частичную загрузку"},
+    "openFab": {"en": "Open in Fab", "ru": "Открыть в Fab"},
+    "signOut": {"en": "Sign out of Epic", "ru": "Выйти из Epic"}
   },
   "scene": {
     "format": "ada.ui",
     "schemaVersion": 1,
-    "actions": [
-      {
-        "name": "addRecord"
-      },
-      {
-        "name": "askRemove"
-      },
-      {
-        "name": "back"
-      },
-      {
-        "name": "cancelRemove"
-      },
-      {
-        "name": "chooseCover"
-      },
-      {
-        "name": "chooseFolder"
-      },
-      {
-        "name": "chooseModel"
-      },
-      {
-        "name": "clearSearch"
-      },
-      {
-        "name": "hideForm"
-      },
-      {
-        "name": "importModel"
-      },
-      {
-        "name": "nextPage"
-      },
-      {
-        "name": "openURL"
-      },
-      {
-        "name": "previousPage"
-      },
-      {
-        "name": "removeModel"
-      },
-      {
-        "name": "search"
-      },
-      {
-        "name": "select"
-      },
-      {
-        "name": "showForm"
-      },
-      {
-        "name": "toggleFiles"
-      }
-    ],
-    "root": {
-      "id": "layout-78",
-      "type": "StudioPanel",
-      "arguments": {
-        "identifier": {
-          "value": "studio.external-assets.gallery"
-        },
-        "padding": {
-          "value": 14
-        },
-        "fillsHeight": {
-          "value": true
-        }
-      },
-      "children": [
-        {
-          "id": "layout-6",
-          "type": "If",
-          "arguments": {
-            "condition": {
-              "binding": "state.toolbarVisible"
-            }
-          },
-          "children": [
-            {
-              "id": "layout-5",
-              "type": "StudioStack",
-              "arguments": {
-                "horizontal": {
-                  "binding": "state.wide"
-                }
-              },
-              "children": [
-                {
-                  "id": "layout-1",
-                  "type": "StudioInput",
-                  "arguments": {
-                    "title": {
-                      "binding": "strings.searchTitle"
-                    },
-                    "prompt": {
-                      "binding": "strings.search"
-                    },
-                    "value": {
-                      "binding": "query"
-                    },
-                    "identifier": {
-                      "value": "studio.external-assets.search"
-                    }
-                  },
-                  "actions": {
-                    "change": "search"
-                  }
-                },
-                {
-                  "id": "layout-4",
-                  "type": "HStack",
-                  "arguments": {
-                    "spacing": {
-                      "value": 8
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "layout-2",
-                      "type": "StudioSelect",
-                      "arguments": {
-                        "title": {
-                          "binding": "strings.store"
-                        },
-                        "options": {
-                          "binding": "options"
-                        },
-                        "value": {
-                          "binding": "source"
-                        },
-                        "identifier": {
-                          "value": "studio.external-assets.store"
-                        }
-                      },
-                      "actions": {
-                        "change": "search"
-                      }
-                    },
-                    {
-                      "id": "layout-3",
-                      "type": "StudioButton",
-                      "arguments": {
-                        "title": {
-                          "binding": "strings.add"
-                        },
-                        "icon": {
-                          "value": ""
-                        },
-                        "identifier": {
-                          "value": "studio.external-assets.add"
-                        }
-                      },
-                      "actions": {
-                        "press": "showForm"
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "layout-13",
-          "type": "If",
-          "arguments": {
-            "condition": {
-              "binding": "state.showForm"
-            }
-          },
-          "children": [
-            {
-              "id": "layout-12",
-              "type": "StudioPanel",
-              "arguments": {
-                "surface": {
-                  "value": true
-                }
-              },
-              "children": [
-                {
-                  "id": "layout-7",
-                  "type": "StudioInput",
-                  "arguments": {
-                    "title": {
-                      "binding": "strings.name"
-                    },
-                    "value": {
-                      "binding": "title"
-                    },
-                    "identifier": {
-                      "value": "studio.external-assets.name"
-                    }
-                  }
-                },
-                {
-                  "id": "layout-8",
-                  "type": "StudioInput",
-                  "arguments": {
-                    "title": {
-                      "binding": "strings.link"
-                    },
-                    "value": {
-                      "binding": "link"
-                    },
-                    "identifier": {
-                      "value": "studio.external-assets.link"
-                    }
-                  }
-                },
-                {
-                  "id": "layout-11",
-                  "type": "HStack",
-                  "arguments": {
-                    "spacing": {
-                      "value": 8
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "layout-9",
-                      "type": "StudioButton",
-                      "arguments": {
-                        "title": {
-                          "binding": "strings.save"
-                        },
-                        "primary": {
-                          "value": true
-                        },
-                        "identifier": {
-                          "value": "studio.external-assets.save"
-                        },
-                        "enabled": {
-                          "binding": "state.idle"
-                        }
-                      },
-                      "actions": {
-                        "press": "addRecord"
-                      }
-                    },
-                    {
-                      "id": "layout-10",
-                      "type": "StudioButton",
-                      "arguments": {
-                        "title": {
-                          "binding": "strings.cancel"
-                        }
-                      },
-                      "actions": {
-                        "press": "hideForm"
-                      }
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "layout-15",
-          "type": "If",
-          "arguments": {
-            "condition": {
-              "binding": "statusVisible"
-            }
-          },
-          "children": [
-            {
-              "id": "layout-14",
-              "type": "StudioText",
-              "arguments": {
-                "text": {
-                  "binding": "status"
-                },
-                "role": {
-                  "value": "muted"
-                },
-                "lines": {
-                  "value": 4
-                }
-              }
-            }
-          ]
-        },
-        {
-          "id": "layout-77",
-          "type": "StudioScroll",
-          "children": [
-            {
-              "id": "layout-76",
-              "type": "StudioSplit",
-              "arguments": {
-                "wide": {
-                  "binding": "state.wide"
-                },
-                "expanded": {
-                  "binding": "state.showDetails"
-                },
-                "mainWidth": {
-                  "binding": "gridWidth"
-                },
-                "sideWidth": {
-                  "binding": "detailsWidth"
-                }
-              },
-              "children": [
-                {
-                  "id": "layout-36",
-                  "type": "If",
-                  "arguments": {
-                    "condition": {
-                      "binding": "state.showGrid"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "layout-35",
-                      "type": "VStack",
-                      "arguments": {
-                        "alignment": {
-                          "value": "leading"
-                        },
-                        "spacing": {
-                          "value": 8
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "layout-30",
-                          "type": "If",
-                          "arguments": {
-                            "condition": {
-                              "binding": "state.empty"
-                            }
-                          },
-                          "children": [
-                            {
-                              "id": "layout-20",
-                              "type": "If",
-                              "arguments": {
-                                "condition": {
-                                  "binding": "state.isFiltering"
-                                }
-                              },
-                              "children": [
-                                {
-                                  "id": "layout-18",
-                                  "type": "VStack",
-                                  "arguments": {
-                                    "alignment": {
-                                      "value": "leading"
-                                    },
-                                    "spacing": {
-                                      "value": 8
-                                    }
-                                  },
-                                  "children": [
-                                    {
-                                      "id": "layout-16",
-                                      "type": "StudioText",
-                                      "arguments": {
-                                        "text": {
-                                          "binding": "strings.noMatch"
-                                        },
-                                        "role": {
-                                          "value": "body"
-                                        },
-                                        "lines": {
-                                          "value": 2
-                                        }
-                                      }
-                                    },
-                                    {
-                                      "id": "layout-17",
-                                      "type": "StudioButton",
-                                      "arguments": {
-                                        "title": {
-                                          "binding": "strings.clearSearch"
-                                        }
-                                      },
-                                      "actions": {
-                                        "press": "clearSearch"
-                                      }
-                                    }
-                                  ]
-                                },
-                                {
-                                  "id": "empty-state",
-                                  "type": "VStack",
-                                  "arguments": {
-                                    "alignment": {
-                                      "value": "leading"
-                                    }
-                                  },
-                                  "children": [
-                                    {
-                                      "id": "layout-19",
-                                      "type": "StudioText",
-                                      "arguments": {
-                                        "text": {
-                                          "binding": "strings.empty"
-                                        },
-                                        "role": {
-                                          "value": "muted"
-                                        },
-                                        "lines": {
-                                          "value": 3
-                                        }
-                                      }
-                                    },
-                                    {
-                                      "id": "source-links",
-                                      "type": "HStack",
-                                      "children": [
-                                        {
-                                          "id": "source-repeat",
-                                          "type": "ForEach",
-                                          "arguments": {
-                                            "items": {
-                                              "binding": "sources"
-                                            }
-                                          },
-                                          "children": [
-                                            {
-                                              "id": "source-button",
-                                              "type": "StudioButton",
-                                              "actions": {
-                                                "press": "openURL"
-                                              },
-                                              "arguments": {
-                                                "title": {
-                                                  "binding": "item.title"
-                                                },
-                                                "value": {
-                                                  "binding": "item.id"
-                                                }
-                                              }
-                                            }
-                                          ]
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "id": "layout-28",
-                              "type": "ForEach",
-                              "arguments": {
-                                "items": {
-                                  "binding": "rows"
-                                },
-                                "width": {
-                                  "binding": "gridWidth"
-                                },
-                                "columns": {
-                                  "binding": "columns"
-                                }
-                              },
-                              "children": [
-                                {
-                                  "id": "layout-27",
-                                  "type": "StudioCard",
-                                  "arguments": {
-                                    "value": {
-                                      "binding": "item.id"
-                                    },
-                                    "selected": {
-                                      "binding": "item.selected"
-                                    },
-                                    "focus": {
-                                      "binding": "item.focused"
-                                    },
-                                    "identifier": {
-                                      "value": "studio.external-assets.item."
-                                    }
-                                  },
-                                  "children": [
-                                    {
-                                      "id": "layout-21",
-                                      "type": "StudioThumbnail",
-                                      "arguments": {
-                                        "reference": {
-                                          "binding": "item.id"
-                                        },
-                                        "height": {
-                                          "value": 126
-                                        }
-                                      }
-                                    },
-                                    {
-                                      "id": "layout-22",
-                                      "type": "StudioText",
-                                      "arguments": {
-                                        "text": {
-                                          "binding": "item.name"
-                                        },
-                                        "role": {
-                                          "value": "title"
-                                        },
-                                        "lines": {
-                                          "value": 2
-                                        }
-                                      }
-                                    },
-                                    {
-                                      "id": "layout-26",
-                                      "type": "HStack",
-                                      "arguments": {
-                                        "spacing": {
-                                          "value": 8
-                                        }
-                                      },
-                                      "children": [
-                                        {
-                                          "id": "layout-23",
-                                          "type": "StudioText",
-                                          "arguments": {
-                                            "text": {
-                                              "binding": "item.source"
-                                            },
-                                            "role": {
-                                              "value": "muted"
-                                            },
-                                            "lines": {
-                                              "value": 2
-                                            }
-                                          }
-                                        },
-                                        {
-                                          "id": "layout-24",
-                                          "type": "Spacer"
-                                        },
-                                        {
-                                          "id": "layout-25",
-                                          "type": "StudioText",
-                                          "arguments": {
-                                            "text": {
-                                              "binding": "item.file"
-                                            },
-                                            "role": {
-                                              "value": "muted"
-                                            },
-                                            "lines": {
-                                              "value": 2
-                                            }
-                                          }
-                                        }
-                                      ]
-                                    }
-                                  ],
-                                  "actions": {
-                                    "press": "select"
-                                  }
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "id": "layout-34",
-                          "type": "If",
-                          "arguments": {
-                            "condition": {
-                              "binding": "state.paging"
-                            }
-                          },
-                          "children": [
-                            {
-                              "id": "layout-33",
-                              "type": "HStack",
-                              "arguments": {
-                                "spacing": {
-                                  "value": 8
-                                }
-                              },
-                              "children": [
-                                {
-                                  "id": "layout-31",
-                                  "type": "StudioButton",
-                                  "arguments": {
-                                    "title": {
-                                      "binding": "strings.previous"
-                                    },
-                                    "enabled": {
-                                      "binding": "state.canGoBack"
-                                    }
-                                  },
-                                  "actions": {
-                                    "press": "previousPage"
-                                  }
-                                },
-                                {
-                                  "id": "layout-32",
-                                  "type": "StudioButton",
-                                  "arguments": {
-                                    "title": {
-                                      "binding": "strings.next"
-                                    },
-                                    "enabled": {
-                                      "binding": "state.canGoForward"
-                                    }
-                                  },
-                                  "actions": {
-                                    "press": "nextPage"
-                                  }
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "id": "layout-75",
-                  "type": "If",
-                  "arguments": {
-                    "condition": {
-                      "binding": "state.showDetails"
-                    }
-                  },
-                  "children": [
-                    {
-                      "id": "layout-74",
-                      "type": "StudioPanel",
-                      "arguments": {
-                        "surface": {
-                          "value": true
-                        }
-                      },
-                      "children": [
-                        {
-                          "id": "layout-38",
-                          "type": "If",
-                          "arguments": {
-                            "condition": {
-                              "binding": "state.compactDetails"
-                            }
-                          },
-                          "children": [
-                            {
-                              "id": "layout-37",
-                              "type": "StudioButton",
-                              "arguments": {
-                                "title": {
-                                  "binding": "strings.back"
-                                },
-                                "icon": {
-                                  "value": ""
-                                },
-                                "focus": {
-                                  "binding": "state.touch"
-                                },
-                                "identifier": {
-                                  "value": "studio.external-assets.back"
-                                }
-                              },
-                              "actions": {
-                                "press": "back"
-                              }
-                            }
-                          ]
-                        },
-                        {
-                          "id": "layout-39",
-                          "type": "StudioText",
-                          "arguments": {
-                            "text": {
-                              "binding": "active.name"
-                            },
-                            "role": {
-                              "value": "title"
-                            },
-                            "lines": {
-                              "value": 3
-                            }
-                          }
-                        },
-                        {
-                          "id": "layout-43",
-                          "type": "HStack",
-                          "arguments": {
-                            "spacing": {
-                              "value": 8
-                            }
-                          },
-                          "children": [
-                            {
-                              "id": "layout-40",
-                              "type": "StudioText",
-                              "arguments": {
-                                "text": {
-                                  "binding": "active.source"
-                                },
-                                "role": {
-                                  "value": "muted"
-                                },
-                                "lines": {
-                                  "value": 2
-                                }
-                              }
-                            },
-                            {
-                              "id": "layout-41",
-                              "type": "Spacer"
-                            },
-                            {
-                              "id": "layout-42",
-                              "type": "StudioText",
-                              "arguments": {
-                                "text": {
-                                  "binding": "active.file"
-                                },
-                                "role": {
-                                  "value": "muted"
-                                },
-                                "lines": {
-                                  "value": 2
-                                }
-                              }
-                            }
-                          ]
-                        },
-                        {
-                          "id": "layout-53",
-                          "type": "If",
-                          "arguments": {
-                            "condition": {
-                              "binding": "state.hasModel"
-                            }
-                          },
-                          "children": [
-                            {
-                              "id": "layout-49",
-                              "type": "VStack",
-                              "arguments": {
-                                "alignment": {
-                                  "value": "leading"
-                                },
-                                "spacing": {
-                                  "value": 8
-                                }
-                              },
-                              "children": [
-                                {
-                                  "id": "layout-44",
-                                  "type": "StudioModelPreview",
-                                  "arguments": {
-                                    "reference": {
-                                      "binding": "active.id"
-                                    },
-                                    "height": {
-                                      "binding": "previewHeight"
-                                    }
-                                  }
-                                },
-                                {
-                                  "id": "layout-45",
-                                  "type": "StudioButton",
-                                  "arguments": {
-                                    "title": {
-                                      "binding": "strings.import"
-                                    },
-                                    "primary": {
-                                      "value": true
-                                    },
-                                    "fillsWidth": {
-                                      "value": true
-                                    },
-                                    "identifier": {
-                                      "value": "studio.external-assets.import"
-                                    },
-                                    "enabled": {
-                                      "binding": "state.idle"
-                                    }
-                                  },
-                                  "actions": {
-                                    "press": "importModel"
-                                  }
-                                },
-                                {
-                                  "id": "layout-48",
-                                  "type": "If",
-                                  "arguments": {
-                                    "condition": {
-                                      "binding": "state.compactDetails"
-                                    }
-                                  },
-                                  "children": [
-                                    {
-                                      "id": "layout-47",
-                                      "type": "If",
-                                      "arguments": {
-                                        "condition": {
-                                          "binding": "state.touch"
-                                        }
-                                      },
-                                      "children": [
-                                        {
-                                          "id": "layout-46",
-                                          "type": "StudioButton",
-                                          "arguments": {
-                                            "title": {
-                                              "binding": "strings.replaceTouch"
-                                            },
-                                            "fillsWidth": {
-                                              "value": true
-                                            },
-                                            "enabled": {
-                                              "binding": "state.idle"
-                                            }
-                                          },
-                                          "actions": {
-                                            "press": "chooseModel"
-                                          }
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ]
-                            },
-                            {
-                              "id": "cover-and-model-action",
-                              "type": "VStack",
-                              "arguments": {
-                                "alignment": {
-                                  "value": "leading"
-                                }
-                              },
-                              "children": [
-                                {
-                                  "id": "only-cover",
-                                  "type": "If",
-                                  "arguments": {
-                                    "condition": {
-                                      "binding": "state.hasCover"
-                                    }
-                                  },
-                                  "children": [
-                                    {
-                                      "id": "cover-preview",
-                                      "type": "StudioThumbnail",
-                                      "arguments": {
-                                        "reference": {
-                                          "binding": "active.id"
-                                        },
-                                        "height": {
-                                          "value": 160
-                                        }
-                                      }
-                                    }
-                                  ]
-                                },
-                                {
-                                  "id": "layout-52",
-                                  "type": "If",
-                                  "arguments": {
-                                    "condition": {
-                                      "binding": "state.touch"
-                                    }
-                                  },
-                                  "children": [
-                                    {
-                                      "id": "layout-50",
-                                      "type": "StudioButton",
-                                      "arguments": {
-                                        "title": {
-                                          "binding": "strings.chooseModelTouch"
-                                        },
-                                        "primary": {
-                                          "value": true
-                                        },
-                                        "fillsWidth": {
-                                          "value": true
-                                        },
-                                        "identifier": {
-                                          "value": "studio.external-assets.choose-model"
-                                        },
-                                        "enabled": {
-                                          "binding": "state.idle"
-                                        }
-                                      },
-                                      "actions": {
-                                        "press": "chooseModel"
-                                      }
-                                    },
-                                    {
-                                      "id": "layout-51",
-                                      "type": "StudioButton",
-                                      "arguments": {
-                                        "title": {
-                                          "binding": "strings.chooseModel"
-                                        },
-                                        "primary": {
-                                          "value": true
-                                        },
-                                        "fillsWidth": {
-                                          "value": true
-                                        },
-                                        "identifier": {
-                                          "value": "studio.external-assets.choose-model"
-                                        },
-                                        "enabled": {
-                                          "binding": "state.idle"
-                                        }
-                                      },
-                                      "actions": {
-                                        "press": "chooseModel"
-                                      }
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        },
-                        {
-                          "id": "layout-54",
-                          "type": "StudioButton",
-                          "arguments": {
-                            "title": {
-                              "binding": "strings.open"
-                            },
-                            "fillsWidth": {
-                              "value": true
-                            }
-                          },
-                          "actions": {
-                            "press": "openURL"
-                          }
-                        },
-                        {
-                          "id": "layout-55",
-                          "type": "Divider"
-                        },
-                        {
-                          "id": "layout-56",
-                          "type": "StudioButton",
-                          "arguments": {
-                            "title": {
-                              "binding": "strings.files"
-                            },
-                            "fillsWidth": {
-                              "value": true
-                            },
-                            "identifier": {
-                              "value": "studio.external-assets.local-files"
-                            }
-                          },
-                          "actions": {
-                            "press": "toggleFiles"
-                          }
-                        },
-                        {
-                          "id": "layout-73",
-                          "type": "If",
-                          "arguments": {
-                            "condition": {
-                              "binding": "state.filesVisible"
-                            }
-                          },
-                          "children": [
-                            {
-                              "id": "layout-72",
-                              "type": "VStack",
-                              "arguments": {
-                                "alignment": {
-                                  "value": "leading"
-                                },
-                                "spacing": {
-                                  "value": 8
-                                }
-                              },
-                              "children": [
-                                {
-                                  "id": "layout-60",
-                                  "type": "If",
-                                  "arguments": {
-                                    "condition": {
-                                      "binding": "state.hasModel"
-                                    }
-                                  },
-                                  "children": [
-                                    {
-                                      "id": "layout-59",
-                                      "type": "If",
-                                      "arguments": {
-                                        "condition": {
-                                          "binding": "state.touch"
-                                        }
-                                      },
-                                      "children": [
-                                        {
-                                          "id": "layout-57",
-                                          "type": "StudioButton",
-                                          "arguments": {
-                                            "title": {
-                                              "binding": "strings.replaceTouch"
-                                            },
-                                            "fillsWidth": {
-                                              "value": true
-                                            },
-                                            "enabled": {
-                                              "binding": "state.idle"
-                                            }
-                                          },
-                                          "actions": {
-                                            "press": "chooseModel"
-                                          }
-                                        },
-                                        {
-                                          "id": "layout-58",
-                                          "type": "StudioButton",
-                                          "arguments": {
-                                            "title": {
-                                              "binding": "strings.replace"
-                                            },
-                                            "fillsWidth": {
-                                              "value": true
-                                            },
-                                            "enabled": {
-                                              "binding": "state.idle"
-                                            }
-                                          },
-                                          "actions": {
-                                            "press": "chooseModel"
-                                          }
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                },
-                                {
-                                  "id": "layout-61",
-                                  "type": "StudioButton",
-                                  "arguments": {
-                                    "title": {
-                                      "binding": "strings.cover"
-                                    },
-                                    "fillsWidth": {
-                                      "value": true
-                                    },
-                                    "enabled": {
-                                      "binding": "state.idle"
-                                    }
-                                  },
-                                  "actions": {
-                                    "press": "chooseCover"
-                                  }
-                                },
-                                {
-                                  "id": "layout-63",
-                                  "type": "If",
-                                  "arguments": {
-                                    "condition": {
-                                      "binding": "state.folderAvailable"
-                                    }
-                                  },
-                                  "children": [
-                                    {
-                                      "id": "layout-62",
-                                      "type": "StudioButton",
-                                      "arguments": {
-                                        "title": {
-                                          "binding": "strings.folder"
-                                        },
-                                        "fillsWidth": {
-                                          "value": true
-                                        },
-                                        "enabled": {
-                                          "binding": "state.idle"
-                                        }
-                                      },
-                                      "actions": {
-                                        "press": "chooseFolder"
-                                      }
-                                    }
-                                  ]
-                                },
-                                {
-                                  "id": "layout-71",
-                                  "type": "If",
-                                  "arguments": {
-                                    "condition": {
-                                      "binding": "state.hasModel"
-                                    }
-                                  },
-                                  "children": [
-                                    {
-                                      "id": "layout-70",
-                                      "type": "If",
-                                      "arguments": {
-                                        "condition": {
-                                          "binding": "state.removing"
-                                        }
-                                      },
-                                      "children": [
-                                        {
-                                          "id": "layout-68",
-                                          "type": "VStack",
-                                          "arguments": {
-                                            "alignment": {
-                                              "value": "leading"
-                                            },
-                                            "spacing": {
-                                              "value": 8
-                                            }
-                                          },
-                                          "children": [
-                                            {
-                                              "id": "layout-64",
-                                              "type": "StudioText",
-                                              "arguments": {
-                                                "text": {
-                                                  "binding": "strings.removePrompt"
-                                                },
-                                                "role": {
-                                                  "value": "body"
-                                                },
-                                                "lines": {
-                                                  "value": 3
-                                                }
-                                              }
-                                            },
-                                            {
-                                              "id": "layout-67",
-                                              "type": "HStack",
-                                              "arguments": {
-                                                "spacing": {
-                                                  "value": 8
-                                                }
-                                              },
-                                              "children": [
-                                                {
-                                                  "id": "layout-65",
-                                                  "type": "StudioButton",
-                                                  "arguments": {
-                                                    "title": {
-                                                      "binding": "strings.cancel"
-                                                    }
-                                                  },
-                                                  "actions": {
-                                                    "press": "cancelRemove"
-                                                  }
-                                                },
-                                                {
-                                                  "id": "layout-66",
-                                                  "type": "StudioButton",
-                                                  "arguments": {
-                                                    "title": {
-                                                      "binding": "strings.remove"
-                                                    },
-                                                    "identifier": {
-                                                      "value": "studio.external-assets.confirm-remove"
-                                                    },
-                                                    "enabled": {
-                                                      "binding": "state.idle"
-                                                    }
-                                                  },
-                                                  "actions": {
-                                                    "press": "removeModel"
-                                                  }
-                                                }
-                                              ]
-                                            }
-                                          ]
-                                        },
-                                        {
-                                          "id": "layout-69",
-                                          "type": "StudioButton",
-                                          "arguments": {
-                                            "title": {
-                                              "binding": "strings.remove"
-                                            },
-                                            "fillsWidth": {
-                                              "value": true
-                                            },
-                                            "identifier": {
-                                              "value": "studio.external-assets.remove-local"
-                                            },
-                                            "enabled": {
-                                              "binding": "state.idle"
-                                            }
-                                          },
-                                          "actions": {
-                                            "press": "askRemove"
-                                          }
-                                        }
-                                      ]
-                                    }
-                                  ]
-                                }
-                              ]
-                            }
-                          ]
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        }
-      ]
-    }
+    "actions": [{"name": "addRecord"}, {"name": "askRemove"}, {"name": "back"}, {"name": "cancelRemove"}, {"name": "chooseCover"}, {"name": "chooseFolder"}, {"name": "chooseModel"}, {"name": "clearSearch"}, {"name": "hideForm"}, {"name": "importModel"}, {"name": "nextPage"}, {"name": "openURL"}, {"name": "previousPage"}, {"name": "removeModel"}, {"name": "search"}, {"name": "select"}, {"name": "showForm"}, {"name": "toggleFiles"}, {"name": "fabCatalog"}, {"name": "fabSaved"}, {"name": "fabSearch"}, {"name": "fabMore"}, {"name": "fabSelect"}, {"name": "fabBack"}, {"name": "fabPrimary"}, {"name": "fabSubmitCode"}, {"name": "fabSignOut"}, {"name": "fabDiscard"}, {"name": "fabOpen"}],
+    "root":
+      {"id": "layout-78", "type": "StudioPanel", "arguments": {"identifier": {"value": "studio.external-assets.gallery"}, "padding": {"value": 14}, "fillsHeight": {"value": true}}, "children": [
+        {"id": "mode-toolbar", "type": "HStack", "arguments": {"spacing": {"value": 8}}, "children": [
+          {"id": "mode-catalog", "type": "StudioButton", "arguments": {"title": {"binding": "strings.catalog"}, "identifier": {"value": "studio.external-assets.fab-catalog"}, "primary": {"binding": "plugin.catalogMode"}}, "actions": {"press": "fabCatalog"}},
+          {"id": "mode-saved", "type": "StudioButton", "arguments": {"title": {"binding": "strings.saved"}, "identifier": {"value": "studio.external-assets.saved"}, "primary": {"binding": "plugin.savedMode"}}, "actions": {"press": "fabSaved"}}
+        ]},
+        {"id": "mode-switch", "type": "If", "arguments": {"condition": {"binding": "plugin.catalogMode"}}, "children": [
+          {"id": "fab-catalog", "type": "StudioPanel", "arguments": {"fillsHeight": {"value": true}, "padding": {"value": 0}}, "children": [
+            {"id": "fab-toolbar-visible", "type": "If", "arguments": {"condition": {"binding": "plugin.gridVisible"}}, "children": [
+              {"id": "fab-toolbar", "type": "StudioStack", "arguments": {"horizontal": {"binding": "state.wide"}}, "children": [
+                {"id": "fab-query", "type": "StudioInput", "arguments": {"title": {"binding": "strings.searchFab"}, "prompt": {"binding": "strings.searchFabPrompt"}, "value": {"binding": "plugin.query"}, "identifier": {"value": "studio.external-assets.fab-search"}}},
+                {"id": "fab-toolbar-actions", "type": "HStack", "arguments": {"spacing": {"value": 8}}, "children": [
+                  {"id": "fab-format", "type": "StudioSelect", "arguments": {"title": {"binding": "strings.format"}, "options": {"binding": "plugin.formats"}, "value": {"binding": "plugin.format"}, "identifier": {"value": "studio.external-assets.fab-format"}}},
+                  {"id": "fab-search", "type": "StudioButton", "arguments": {"title": {"binding": "strings.searchAction"}, "identifier": {"value": "studio.external-assets.fab-search-button"}, "icon": {"value": ""}, "primary": {"value": true}}, "actions": {"press": "fabSearch"}}
+                ]}
+              ]}
+            ]},
+            {"id": "fab-status-visible", "type": "If", "arguments": {"condition": {"binding": "statusVisible"}}, "children": [
+              {"id": "fab-status", "type": "StudioText", "arguments": {"text": {"binding": "status"}, "role": {"value": "muted"}, "lines": {"value": 4}}}
+            ]},
+            {"id": "fab-scroll", "type": "StudioScroll", "children": [
+              {"id": "fab-split", "type": "StudioSplit", "arguments": {"wide": {"binding": "state.wide"}, "expanded": {"binding": "plugin.detailOpen"}, "mainWidth": {"binding": "pluginGridWidth"}, "sideWidth": {"binding": "detailsWidth"}}, "children": [
+                {"id": "fab-grid-visible", "type": "If", "arguments": {"condition": {"binding": "plugin.gridVisible"}}, "children": [
+                  {"id": "fab-grid-stack", "type": "VStack", "arguments": {"alignment": {"value": "leading"}, "spacing": {"value": 8}}, "children": [
+                    {"id": "fab-searching", "type": "If", "arguments": {"condition": {"binding": "plugin.searching"}}, "children": [
+                      {"id": "fab-searching-text", "type": "StudioText", "arguments": {"text": {"binding": "strings.searching"}, "role": {"value": "muted"}, "lines": {"value": 2}}}
+                    ]},
+                    {"id": "fab-empty", "type": "If", "arguments": {"condition": {"binding": "plugin.empty"}}, "children": [
+                      {"id": "fab-empty-text", "type": "StudioText", "arguments": {"text": {"binding": "strings.fabEmpty"}, "role": {"value": "muted"}, "lines": {"value": 3}}}
+                    ]},
+                    {"id": "fab-results", "type": "ForEach", "arguments": {"items": {"binding": "plugin.results"}, "width": {"binding": "pluginGridWidth"}, "columns": {"binding": "pluginColumns"}}, "children": [
+                      {"id": "fab-card", "type": "StudioCard", "arguments": {"value": {"binding": "item.id"}, "selected": {"binding": "item.selected"}, "identifier": {"value": "studio.external-assets.fab-result-"}}, "actions": {"press": "fabSelect"}, "children": [
+                        {"id": "fab-card-thumb", "type": "StudioThumbnail", "arguments": {"reference": {"binding": "item.thumb"}, "height": {"value": 110}}},
+                        {"id": "fab-card-name", "type": "StudioText", "arguments": {"text": {"binding": "item.name"}, "role": {"value": "body"}, "lines": {"value": 2}}},
+                        {"id": "fab-card-meta", "type": "StudioText", "arguments": {"text": {"binding": "item.meta"}, "role": {"value": "muted"}, "lines": {"value": 1}}}
+                      ]}
+                    ]},
+                    {"id": "fab-more-visible", "type": "If", "arguments": {"condition": {"binding": "plugin.hasMore"}}, "children": [
+                      {"id": "fab-more", "type": "StudioButton", "arguments": {"title": {"binding": "strings.loadMore"}, "identifier": {"value": "studio.external-assets.fab-more"}}, "actions": {"press": "fabMore"}}
+                    ]}
+                  ]}
+                ]},
+                {"id": "fab-detail-visible", "type": "If", "arguments": {"condition": {"binding": "plugin.detailOpen"}}, "children": [
+                  {"id": "fab-detail", "type": "StudioPanel", "arguments": {"surface": {"value": true}, "identifier": {"value": "studio.external-assets.fab-detail"}}, "children": [
+                    {"id": "fab-back-visible", "type": "If", "arguments": {"condition": {"binding": "plugin.backVisible"}}, "children": [
+                      {"id": "fab-back", "type": "StudioButton", "arguments": {"title": {"binding": "strings.backResults"}, "identifier": {"value": "studio.external-assets.fab-back"}, "icon": {"value": ""}, "focus": {"binding": "state.touch"}}, "actions": {"press": "fabBack"}}
+                    ]},
+                    {"id": "fab-detail-name", "type": "StudioText", "arguments": {"text": {"binding": "plugin.active.name"}, "role": {"value": "title"}, "lines": {"value": 3}}},
+                    {"id": "fab-detail-meta", "type": "StudioText", "arguments": {"text": {"binding": "plugin.active.meta"}, "role": {"value": "muted"}, "lines": {"value": 1}}},
+                    {"id": "fab-detail-thumb", "type": "StudioThumbnail", "arguments": {"reference": {"binding": "plugin.active.thumb"}, "height": {"binding": "previewHeight"}}},
+                    {"id": "fab-progress-visible", "type": "If", "arguments": {"condition": {"binding": "plugin.showProgress"}}, "children": [
+                      {"id": "fab-progress-stack", "type": "VStack", "arguments": {"alignment": {"value": "leading"}, "spacing": {"value": 6}}, "children": [
+                        {"id": "fab-progress-title", "type": "StudioText", "arguments": {"text": {"binding": "plugin.progressTitle"}, "role": {"value": "body"}, "lines": {"value": 1}}},
+                        {"id": "fab-progress-text", "type": "StudioText", "arguments": {"text": {"binding": "plugin.progressText"}, "role": {"value": "muted"}, "lines": {"value": 1}}},
+                        {"id": "fab-progress", "type": "StudioProgress", "arguments": {"value": {"binding": "plugin.progress"}}}
+                      ]}
+                    ]},
+                    {"id": "fab-message-visible", "type": "If", "arguments": {"condition": {"binding": "plugin.hasMessage"}}, "children": [
+                      {"id": "fab-message", "type": "StudioText", "arguments": {"text": {"binding": "plugin.messageText"}, "role": {"value": "body"}, "lines": {"value": 4}}}
+                    ]},
+                    {"id": "fab-choice-visible", "type": "If", "arguments": {"condition": {"binding": "plugin.hasModels"}}, "children": [
+                      {"id": "fab-choices", "type": "ForEach", "arguments": {"items": {"binding": "plugin.models"}}, "children": [
+                        {"id": "fab-model-choice", "type": "StudioButton", "arguments": {"title": {"binding": "item.name"}, "value": {"binding": "item.name"}, "fillsWidth": {"value": true}}, "actions": {"press": "fabPrimary"}}
+                      ]}
+                    ]},
+                    {"id": "fab-hint", "type": "StudioText", "arguments": {"text": {"binding": "plugin.hint"}, "role": {"value": "body"}, "lines": {"value": 2}}},
+                    {"id": "fab-primary", "type": "StudioButton", "arguments": {"title": {"binding": "plugin.primaryTitle"}, "identifier": {"value": "studio.external-assets.fab-primary"}, "primary": {"value": true}, "fillsWidth": {"value": true}, "enabled": {"binding": "state.idle"}}, "actions": {"press": "fabPrimary"}},
+                    {"id": "fab-code-visible", "type": "If", "arguments": {"condition": {"binding": "plugin.awaitingCode"}}, "children": [
+                      {"id": "fab-code", "type": "VStack", "arguments": {"alignment": {"value": "leading"}, "spacing": {"value": 8}}, "children": [
+                        {"id": "fab-code-input", "type": "StudioInput", "arguments": {"title": {"binding": "strings.authCode"}, "prompt": {"binding": "strings.authCodePrompt"}, "value": {"binding": "plugin.code"}, "identifier": {"value": "studio.external-assets.fab-code"}}},
+                        {"id": "fab-code-submit", "type": "StudioButton", "arguments": {"title": {"binding": "strings.completeSignIn"}, "identifier": {"value": "studio.external-assets.fab-code-submit"}, "fillsWidth": {"value": true}}, "actions": {"press": "fabSubmitCode"}}
+                      ]}
+                    ]},
+                    {"id": "fab-discard-visible", "type": "If", "arguments": {"condition": {"binding": "plugin.showDiscard"}}, "children": [
+                      {"id": "fab-discard", "type": "StudioButton", "arguments": {"title": {"binding": "strings.discard"}, "identifier": {"value": "studio.external-assets.fab-discard"}, "fillsWidth": {"value": true}}, "actions": {"press": "fabDiscard"}}
+                    ]},
+                    {"id": "fab-open", "type": "StudioButton", "arguments": {"title": {"binding": "strings.openFab"}, "identifier": {"value": "studio.external-assets.fab-open"}, "fillsWidth": {"value": true}}, "actions": {"press": "fabOpen"}},
+                    {"id": "fab-signout-visible", "type": "If", "arguments": {"condition": {"binding": "plugin.signedIn"}}, "children": [
+                      {"id": "fab-signout", "type": "StudioButton", "arguments": {"title": {"binding": "strings.signOut"}, "identifier": {"value": "studio.external-assets.fab-sign-out"}, "fillsWidth": {"value": true}}, "actions": {"press": "fabSignOut"}}
+                    ]}
+                  ]}
+                ]}
+              ]}
+            ]}
+          ]},
+          {"id": "saved-library", "type": "StudioPanel", "arguments": {"fillsHeight": {"value": true}, "padding": {"value": 0}}, "children": [
+            {"id": "layout-6", "type": "If", "arguments": {"condition": {"binding": "state.toolbarVisible"}}, "children": [
+              {"id": "layout-5", "type": "StudioStack", "arguments": {"horizontal": {"binding": "state.wide"}}, "children": [
+                {"id": "layout-1", "type": "StudioInput", "arguments": {"title": {"binding": "strings.searchTitle"}, "prompt": {"binding": "strings.search"}, "value": {"binding": "query"}, "identifier": {"value": "studio.external-assets.search"}}, "actions": {"change": "search"}},
+                {"id": "layout-4", "type": "HStack", "arguments": {"spacing": {"value": 8}}, "children": [
+                  {"id": "layout-2", "type": "StudioSelect", "arguments": {"title": {"binding": "strings.store"}, "options": {"binding": "options"}, "value": {"binding": "source"}, "identifier": {"value": "studio.external-assets.store"}}, "actions": {"change": "search"}},
+                  {"id": "layout-3", "type": "StudioButton", "arguments": {"title": {"binding": "strings.add"}, "icon": {"value": ""}, "identifier": {"value": "studio.external-assets.add"}}, "actions": {"press": "showForm"}}
+                ]}
+              ]}
+            ]},
+            {"id": "layout-13", "type": "If", "arguments": {"condition": {"binding": "state.showForm"}}, "children": [
+              {"id": "layout-12", "type": "StudioPanel", "arguments": {"surface": {"value": true}}, "children": [
+                {"id": "layout-7", "type": "StudioInput", "arguments": {"title": {"binding": "strings.name"}, "value": {"binding": "title"}, "identifier": {"value": "studio.external-assets.name"}}},
+                {"id": "layout-8", "type": "StudioInput", "arguments": {"title": {"binding": "strings.link"}, "value": {"binding": "link"}, "identifier": {"value": "studio.external-assets.link"}}},
+                {"id": "layout-11", "type": "HStack", "arguments": {"spacing": {"value": 8}}, "children": [
+                  {"id": "layout-9", "type": "StudioButton", "arguments": {"title": {"binding": "strings.save"}, "primary": {"value": true}, "identifier": {"value": "studio.external-assets.save"}, "enabled": {"binding": "state.idle"}}, "actions": {"press": "addRecord"}},
+                  {"id": "layout-10", "type": "StudioButton", "arguments": {"title": {"binding": "strings.cancel"}}, "actions": {"press": "hideForm"}}
+                ]}
+              ]}
+            ]},
+            {"id": "layout-15", "type": "If", "arguments": {"condition": {"binding": "statusVisible"}}, "children": [
+              {"id": "layout-14", "type": "StudioText", "arguments": {"text": {"binding": "status"}, "role": {"value": "muted"}, "lines": {"value": 4}}}
+            ]},
+            {"id": "layout-77", "type": "StudioScroll", "children": [
+              {"id": "layout-76", "type": "StudioSplit", "arguments": {"wide": {"binding": "state.wide"}, "expanded": {"binding": "state.showDetails"}, "mainWidth": {"binding": "gridWidth"}, "sideWidth": {"binding": "detailsWidth"}}, "children": [
+                {"id": "layout-36", "type": "If", "arguments": {"condition": {"binding": "state.showGrid"}}, "children": [
+                  {"id": "layout-35", "type": "VStack", "arguments": {"alignment": {"value": "leading"}, "spacing": {"value": 8}}, "children": [
+                    {"id": "layout-30", "type": "If", "arguments": {"condition": {"binding": "state.empty"}}, "children": [
+                      {"id": "layout-20", "type": "If", "arguments": {"condition": {"binding": "state.isFiltering"}}, "children": [
+                        {"id": "layout-18", "type": "VStack", "arguments": {"alignment": {"value": "leading"}, "spacing": {"value": 8}}, "children": [
+                          {"id": "layout-16", "type": "StudioText", "arguments": {"text": {"binding": "strings.noMatch"}, "role": {"value": "body"}, "lines": {"value": 2}}},
+                          {"id": "layout-17", "type": "StudioButton", "arguments": {"title": {"binding": "strings.clearSearch"}}, "actions": {"press": "clearSearch"}}
+                        ]},
+                        {"id": "empty-state", "type": "VStack", "arguments": {"alignment": {"value": "leading"}}, "children": [
+                          {"id": "layout-19", "type": "StudioText", "arguments": {"text": {"binding": "strings.empty"}, "role": {"value": "muted"}, "lines": {"value": 3}}},
+                          {"id": "source-links", "type": "HStack", "children": [
+                            {"id": "source-repeat", "type": "ForEach", "arguments": {"items": {"binding": "sources"}}, "children": [
+                              {"id": "source-button", "type": "StudioButton", "actions": {"press": "openURL"}, "arguments": {"title": {"binding": "item.title"}, "value": {"binding": "item.id"}}}
+                            ]}
+                          ]}
+                        ]}
+                      ]},
+                      {"id": "layout-28", "type": "ForEach", "arguments": {"items": {"binding": "rows"}, "width": {"binding": "gridWidth"}, "columns": {"binding": "columns"}}, "children": [
+                        {"id": "layout-27", "type": "StudioCard", "arguments": {"value": {"binding": "item.id"}, "selected": {"binding": "item.selected"}, "focus": {"binding": "item.focused"}, "identifier": {"value": "studio.external-assets.item."}}, "actions": {"press": "select"}, "children": [
+                          {"id": "layout-21", "type": "StudioThumbnail", "arguments": {"reference": {"binding": "item.id"}, "height": {"value": 126}}},
+                          {"id": "layout-22", "type": "StudioText", "arguments": {"text": {"binding": "item.name"}, "role": {"value": "title"}, "lines": {"value": 2}}},
+                          {"id": "layout-26", "type": "HStack", "arguments": {"spacing": {"value": 8}}, "children": [
+                            {"id": "layout-23", "type": "StudioText", "arguments": {"text": {"binding": "item.source"}, "role": {"value": "muted"}, "lines": {"value": 2}}},
+                            {"id": "layout-24", "type": "Spacer"},
+                            {"id": "layout-25", "type": "StudioText", "arguments": {"text": {"binding": "item.file"}, "role": {"value": "muted"}, "lines": {"value": 2}}}
+                          ]}
+                        ]}
+                      ]}
+                    ]},
+                    {"id": "layout-34", "type": "If", "arguments": {"condition": {"binding": "state.paging"}}, "children": [
+                      {"id": "layout-33", "type": "HStack", "arguments": {"spacing": {"value": 8}}, "children": [
+                        {"id": "layout-31", "type": "StudioButton", "arguments": {"title": {"binding": "strings.previous"}, "enabled": {"binding": "state.canGoBack"}}, "actions": {"press": "previousPage"}},
+                        {"id": "layout-32", "type": "StudioButton", "arguments": {"title": {"binding": "strings.next"}, "enabled": {"binding": "state.canGoForward"}}, "actions": {"press": "nextPage"}}
+                      ]}
+                    ]}
+                  ]}
+                ]},
+                {"id": "layout-75", "type": "If", "arguments": {"condition": {"binding": "state.showDetails"}}, "children": [
+                  {"id": "layout-74", "type": "StudioPanel", "arguments": {"surface": {"value": true}}, "children": [
+                    {"id": "layout-38", "type": "If", "arguments": {"condition": {"binding": "state.compactDetails"}}, "children": [
+                      {"id": "layout-37", "type": "StudioButton", "arguments": {"title": {"binding": "strings.back"}, "icon": {"value": ""}, "focus": {"binding": "state.touch"}, "identifier": {"value": "studio.external-assets.back"}}, "actions": {"press": "back"}}
+                    ]},
+                    {"id": "layout-39", "type": "StudioText", "arguments": {"text": {"binding": "active.name"}, "role": {"value": "title"}, "lines": {"value": 3}}},
+                    {"id": "layout-43", "type": "HStack", "arguments": {"spacing": {"value": 8}}, "children": [
+                      {"id": "layout-40", "type": "StudioText", "arguments": {"text": {"binding": "active.source"}, "role": {"value": "muted"}, "lines": {"value": 2}}},
+                      {"id": "layout-41", "type": "Spacer"},
+                      {"id": "layout-42", "type": "StudioText", "arguments": {"text": {"binding": "active.file"}, "role": {"value": "muted"}, "lines": {"value": 2}}}
+                    ]},
+                    {"id": "layout-53", "type": "If", "arguments": {"condition": {"binding": "state.hasModel"}}, "children": [
+                      {"id": "layout-49", "type": "VStack", "arguments": {"alignment": {"value": "leading"}, "spacing": {"value": 8}}, "children": [
+                        {"id": "layout-44", "type": "StudioModelPreview", "arguments": {"reference": {"binding": "active.id"}, "height": {"binding": "previewHeight"}}},
+                        {"id": "layout-45", "type": "StudioButton", "arguments": {"title": {"binding": "strings.import"}, "primary": {"value": true}, "fillsWidth": {"value": true}, "identifier": {"value": "studio.external-assets.import"}, "enabled": {"binding": "state.idle"}}, "actions": {"press": "importModel"}},
+                        {"id": "layout-48", "type": "If", "arguments": {"condition": {"binding": "state.compactDetails"}}, "children": [
+                          {"id": "layout-47", "type": "If", "arguments": {"condition": {"binding": "state.touch"}}, "children": [
+                            {"id": "layout-46", "type": "StudioButton", "arguments": {"title": {"binding": "strings.replaceTouch"}, "fillsWidth": {"value": true}, "enabled": {"binding": "state.idle"}}, "actions": {"press": "chooseModel"}}
+                          ]}
+                        ]}
+                      ]},
+                      {"id": "cover-and-model-action", "type": "VStack", "arguments": {"alignment": {"value": "leading"}}, "children": [
+                        {"id": "only-cover", "type": "If", "arguments": {"condition": {"binding": "state.hasCover"}}, "children": [
+                          {"id": "cover-preview", "type": "StudioThumbnail", "arguments": {"reference": {"binding": "active.id"}, "height": {"value": 160}}}
+                        ]},
+                        {"id": "layout-52", "type": "If", "arguments": {"condition": {"binding": "state.touch"}}, "children": [
+                          {"id": "layout-50", "type": "StudioButton", "arguments": {"title": {"binding": "strings.chooseModelTouch"}, "primary": {"value": true}, "fillsWidth": {"value": true}, "identifier": {"value": "studio.external-assets.choose-model"}, "enabled": {"binding": "state.idle"}}, "actions": {"press": "chooseModel"}},
+                          {"id": "layout-51", "type": "StudioButton", "arguments": {"title": {"binding": "strings.chooseModel"}, "primary": {"value": true}, "fillsWidth": {"value": true}, "identifier": {"value": "studio.external-assets.choose-model"}, "enabled": {"binding": "state.idle"}}, "actions": {"press": "chooseModel"}}
+                        ]}
+                      ]}
+                    ]},
+                    {"id": "layout-54", "type": "StudioButton", "arguments": {"title": {"binding": "strings.open"}, "fillsWidth": {"value": true}}, "actions": {"press": "openURL"}},
+                    {"id": "layout-55", "type": "Divider"},
+                    {"id": "layout-56", "type": "StudioButton", "arguments": {"title": {"binding": "strings.files"}, "fillsWidth": {"value": true}, "identifier": {"value": "studio.external-assets.local-files"}}, "actions": {"press": "toggleFiles"}},
+                    {"id": "layout-73", "type": "If", "arguments": {"condition": {"binding": "state.filesVisible"}}, "children": [
+                      {"id": "layout-72", "type": "VStack", "arguments": {"alignment": {"value": "leading"}, "spacing": {"value": 8}}, "children": [
+                        {"id": "layout-60", "type": "If", "arguments": {"condition": {"binding": "state.hasModel"}}, "children": [
+                          {"id": "layout-59", "type": "If", "arguments": {"condition": {"binding": "state.touch"}}, "children": [
+                            {"id": "layout-57", "type": "StudioButton", "arguments": {"title": {"binding": "strings.replaceTouch"}, "fillsWidth": {"value": true}, "enabled": {"binding": "state.idle"}}, "actions": {"press": "chooseModel"}},
+                            {"id": "layout-58", "type": "StudioButton", "arguments": {"title": {"binding": "strings.replace"}, "fillsWidth": {"value": true}, "enabled": {"binding": "state.idle"}}, "actions": {"press": "chooseModel"}}
+                          ]}
+                        ]},
+                        {"id": "layout-61", "type": "StudioButton", "arguments": {"title": {"binding": "strings.cover"}, "fillsWidth": {"value": true}, "enabled": {"binding": "state.idle"}}, "actions": {"press": "chooseCover"}},
+                        {"id": "layout-63", "type": "If", "arguments": {"condition": {"binding": "state.folderAvailable"}}, "children": [
+                          {"id": "layout-62", "type": "StudioButton", "arguments": {"title": {"binding": "strings.folder"}, "fillsWidth": {"value": true}, "enabled": {"binding": "state.idle"}}, "actions": {"press": "chooseFolder"}}
+                        ]},
+                        {"id": "layout-71", "type": "If", "arguments": {"condition": {"binding": "state.hasModel"}}, "children": [
+                          {"id": "layout-70", "type": "If", "arguments": {"condition": {"binding": "state.removing"}}, "children": [
+                            {"id": "layout-68", "type": "VStack", "arguments": {"alignment": {"value": "leading"}, "spacing": {"value": 8}}, "children": [
+                              {"id": "layout-64", "type": "StudioText", "arguments": {"text": {"binding": "strings.removePrompt"}, "role": {"value": "body"}, "lines": {"value": 3}}},
+                              {"id": "layout-67", "type": "HStack", "arguments": {"spacing": {"value": 8}}, "children": [
+                                {"id": "layout-65", "type": "StudioButton", "arguments": {"title": {"binding": "strings.cancel"}}, "actions": {"press": "cancelRemove"}},
+                                {"id": "layout-66", "type": "StudioButton", "arguments": {"title": {"binding": "strings.remove"}, "identifier": {"value": "studio.external-assets.confirm-remove"}, "enabled": {"binding": "state.idle"}}, "actions": {"press": "removeModel"}}
+                              ]}
+                            ]},
+                            {"id": "layout-69", "type": "StudioButton", "arguments": {"title": {"binding": "strings.remove"}, "fillsWidth": {"value": true}, "identifier": {"value": "studio.external-assets.remove-local"}, "enabled": {"binding": "state.idle"}}, "actions": {"press": "askRemove"}}
+                          ]}
+                        ]}
+                      ]}
+                    ]}
+                  ]}
+                ]}
+              ]}
+            ]}
+          ]}
+        ]}
+      ]}
   }
 }
