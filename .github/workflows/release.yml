@@ -1,0 +1,66 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Name the build
+        id: name
+        run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            echo "version=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=dev-${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build the Ada Asset Store ZIP
+        run: python package.py "dist/ExternalAssetLibrary-${{ steps.name.outputs.version }}.zip"
+
+      - name: Check the ZIP contents
+        run: |
+          python - <<'PY'
+          import json, sys, zipfile, glob
+          path = glob.glob("dist/ExternalAssetLibrary-*.zip")[0]
+          with zipfile.ZipFile(path) as archive:
+              names = set(archive.namelist())
+              expected = {
+                  "plugin.json",
+                  "Sources/ExternalAssetLibrary.ada",
+                  "Sources/LibraryController.ada",
+                  "Sources/FabProvider.ada",
+                  "Sources/AssetLibrary.ui",
+              }
+              missing = expected - names
+              if missing:
+                  sys.exit(f"Missing from ZIP: {sorted(missing)}")
+              json.loads(archive.read("plugin.json"))
+          print(f"{path}: {len(names)} files")
+          PY
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ExternalAssetLibrary-${{ steps.name.outputs.version }}
+          path: dist/ExternalAssetLibrary-*.zip
+          if-no-files-found: error
+
+      - name: Publish the GitHub release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/ExternalAssetLibrary-*.zip
+          generate_release_notes: true

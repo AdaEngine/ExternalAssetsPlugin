@@ -31,3 +31,7 @@ In an open Ada Studio project, go to **Project Settings → Studio Tools**, choo
 The ZIP contains `plugin.json`, the workbench UI, and all three AdaScript sources (`ExternalAssetLibrary.ada`, `LibraryController.ada`, and `FabProvider.ada`). Install a newer package the same way and review access again. The project library is preserved when updating or uninstalling the plugin.
 
 See the Studio Guide's Asset Store walkthrough and the Studio Tools networking guide in Ada Studio's bundled documentation.
+
+## Releases
+
+Push a tag such as `v0.2.0` to build `ExternalAssetLibrary-v0.2.0.zip` in GitHub Actions and attach it to a GitHub release. Upload that ZIP to the Ada Asset Store listing to update it. **Run workflow** on `main` builds the same ZIP as a downloadable run artifact without publishing a release.
