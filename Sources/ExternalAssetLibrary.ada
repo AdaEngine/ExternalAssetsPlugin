@@ -4,7 +4,7 @@ import { FabProvider } from "./FabProvider.ada";
 @tool(
     id: "studio.external-asset-library",
     name: "External Asset Library",
-    version: "4.0.0",
+    version: "4.0.1",
     api: 4,
     platforms: ["macos", "windows", "ipados"],
     permissions: ["editor.plugins.library", "network"]

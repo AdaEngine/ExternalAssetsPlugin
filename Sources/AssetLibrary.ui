@@ -57,6 +57,21 @@
   "scene": {
     "format": "ada.ui",
     "schemaVersion": 1,
+    "inputs": [
+      {"name": "plugin.catalogMode", "type": "bool", "defaultValue": true},
+      {"name": "plugin.savedMode", "type": "bool", "defaultValue": false},
+      {"name": "plugin.query", "type": "string", "defaultValue": ""},
+      {"name": "plugin.formats", "type": "array", "defaultValue": [{"label": "GLB", "value": "glb"}]},
+      {"name": "plugin.format", "type": "string", "defaultValue": "glb"},
+      {"name": "plugin.gridVisible", "type": "bool", "defaultValue": true},
+      {"name": "plugin.detailOpen", "type": "bool", "defaultValue": false},
+      {"name": "plugin.searching", "type": "bool", "defaultValue": true},
+      {"name": "plugin.empty", "type": "bool", "defaultValue": false},
+      {"name": "plugin.results", "type": "array", "defaultValue": []},
+      {"name": "plugin.hasMore", "type": "bool", "defaultValue": false},
+      {"name": "pluginGridWidth", "type": "number", "defaultValue": 1},
+      {"name": "pluginColumns", "type": "number", "defaultValue": 1}
+    ],
     "actions": [{"name": "addRecord"}, {"name": "askRemove"}, {"name": "back"}, {"name": "cancelRemove"}, {"name": "chooseCover"}, {"name": "chooseFolder"}, {"name": "chooseModel"}, {"name": "clearSearch"}, {"name": "hideForm"}, {"name": "importModel"}, {"name": "nextPage"}, {"name": "openURL"}, {"name": "previousPage"}, {"name": "removeModel"}, {"name": "search"}, {"name": "select"}, {"name": "showForm"}, {"name": "toggleFiles"}, {"name": "fabCatalog"}, {"name": "fabSaved"}, {"name": "fabSearch"}, {"name": "fabMore"}, {"name": "fabSelect"}, {"name": "fabBack"}, {"name": "fabPrimary"}, {"name": "fabSubmitCode"}, {"name": "fabSignOut"}, {"name": "fabDiscard"}, {"name": "fabOpen"}],
     "root":
       {"id": "layout-78", "type": "StudioPanel", "arguments": {"identifier": {"value": "studio.external-assets.gallery"}, "padding": {"value": 14}, "fillsHeight": {"value": true}}, "children": [
